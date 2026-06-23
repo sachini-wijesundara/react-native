@@ -36,6 +36,7 @@ export default function AddExpenseScreen() {
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>('Food');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [date, setDate] = useState(() => {
     const today = new Date();
     const yyyy = today.getFullYear();
@@ -143,41 +144,89 @@ export default function AddExpenseScreen() {
             {/* Category Selector */}
             <View style={styles.inputGroup}>
               <ThemedText style={styles.label} type="defaultSemiBold">Category</ThemedText>
-              <View style={styles.categoryGrid}>
-                {CATEGORIES.map((cat) => {
-                  const active = category === cat;
-                  const config = CATEGORY_STYLES[cat];
-                  return (
-                    <TouchableOpacity
-                      key={cat}
-                      style={[
-                        styles.categoryBtn,
-                        {
-                          backgroundColor: active ? config.color : isDark ? '#1f2937' : '#f3f4f6',
-                          borderColor: active ? config.color : 'transparent',
-                        },
-                      ]}
-                      onPress={() => setCategory(cat)}
-                      activeOpacity={0.7}
-                    >
-                      <Ionicons
-                        name={config.icon}
-                        size={18}
-                        color={active ? '#fff' : config.color}
-                        style={styles.categoryIcon}
-                      />
-                      <ThemedText
+              
+              {/* Dropdown Header Button */}
+              <TouchableOpacity
+                style={[
+                  styles.dropdownHeader,
+                  {
+                    borderColor: isDark ? '#374151' : '#e5e7eb',
+                    backgroundColor: isDark ? '#1f2937' : '#f9fafb',
+                  },
+                ]}
+                onPress={() => setIsDropdownOpen(!isDropdownOpen)}
+                activeOpacity={0.8}
+              >
+                <View style={styles.selectedCategoryInfo}>
+                  <Ionicons
+                    name={CATEGORY_STYLES[category].icon}
+                    size={20}
+                    color={CATEGORY_STYLES[category].color}
+                    style={styles.dropdownIcon}
+                  />
+                  <ThemedText style={styles.dropdownSelectedText}>{category}</ThemedText>
+                </View>
+                <Ionicons
+                  name={isDropdownOpen ? 'chevron-up' : 'chevron-down'}
+                  size={20}
+                  color={themeColors.text}
+                />
+              </TouchableOpacity>
+
+              {/* Dropdown Options List */}
+              {isDropdownOpen && (
+                <View
+                  style={[
+                    styles.dropdownList,
+                    {
+                      borderColor: isDark ? '#374151' : '#e5e7eb',
+                      backgroundColor: isDark ? '#1f2937' : '#f9fafb',
+                    },
+                  ]}
+                >
+                  {CATEGORIES.map((cat) => {
+                    const isSelected = category === cat;
+                    const config = CATEGORY_STYLES[cat];
+                    return (
+                      <TouchableOpacity
+                        key={cat}
                         style={[
-                          styles.categoryLabel,
-                          { color: active ? '#fff' : themeColors.text },
+                          styles.dropdownItem,
+                          isSelected && { backgroundColor: isDark ? '#111827' : '#f3f4f6' },
                         ]}
+                        onPress={() => {
+                          setCategory(cat);
+                          setIsDropdownOpen(false);
+                        }}
+                        activeOpacity={0.7}
                       >
-                        {cat}
-                      </ThemedText>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
+                        <Ionicons
+                          name={config.icon}
+                          size={18}
+                          color={config.color}
+                          style={styles.dropdownIcon}
+                        />
+                        <ThemedText
+                          style={[
+                            styles.dropdownItemText,
+                            isSelected && { fontWeight: 'bold', color: themeColors.tint },
+                          ]}
+                        >
+                          {cat}
+                        </ThemedText>
+                        {isSelected && (
+                          <Ionicons
+                            name="checkmark"
+                            size={18}
+                            color={themeColors.tint}
+                            style={styles.checkmarkIcon}
+                          />
+                        )}
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              )}
             </View>
 
             {/* Save Button */}
@@ -259,25 +308,45 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 16,
   },
-  categoryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  categoryBtn: {
+  dropdownHeader: {
+    height: 48,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 10,
+    justifyContent: 'space-between',
+  },
+  selectedCategoryInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  dropdownIcon: {
+    marginRight: 10,
+  },
+  dropdownSelectedText: {
+    fontSize: 16,
+  },
+  dropdownList: {
     borderWidth: 1,
+    borderRadius: 10,
+    marginTop: 8,
+    overflow: 'hidden',
   },
-  categoryIcon: {
-    marginRight: 6,
+  dropdownItem: {
+    height: 48,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(128,128,128,0.1)',
   },
-  categoryLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+  dropdownItemText: {
+    fontSize: 15,
+    flex: 1,
+  },
+  checkmarkIcon: {
+    marginLeft: 'auto',
   },
   saveButton: {
     height: 50,

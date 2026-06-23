@@ -5,24 +5,26 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#4f46e5'; // Indigo 600
+const tintColorDark = '#818cf8';  // Indigo 400
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#0f172a',        // Slate 900
+    background: '#f8fafc',  // Slate 50
+    card: '#ffffff',
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: '#64748b',        // Slate 500
+    tabIconDefault: '#64748b',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#f8fafc',        // Slate 50
+    background: '#090d16',  // Deep Slate 950
+    card: '#151c2c',        // Slate 800-ish dark card
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: '#94a3b8',        // Slate 400
+    tabIconDefault: '#94a3b8',
     tabIconSelected: tintColorDark,
   },
 };
