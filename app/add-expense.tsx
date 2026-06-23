@@ -117,7 +117,7 @@ export default function AddExpenseScreen() {
 
             {/* Amount Input */}
             <View style={styles.inputGroup}>
-              <ThemedText style={styles.label} type="defaultSemiBold">Amount ($)</ThemedText>
+              <ThemedText style={styles.label} type="defaultSemiBold">Amount (Rs.)</ThemedText>
               <TextInput
                 style={[styles.input, { color: themeColors.text, borderColor: isDark ? '#374151' : '#e5e7eb', backgroundColor: isDark ? '#1f2937' : '#f9fafb' }]}
                 placeholder="0.00"
